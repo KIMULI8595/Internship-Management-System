@@ -1,0 +1,84 @@
+<h1>
+    Attendance Dashboard
+</h1>
+
+
+<h3>
+    Statistics
+</h3>
+
+<p>
+    Total:
+    {{ statistics.total }}
+</p>
+
+<p>
+    Present:
+    {{ statistics.present }}
+</p>
+
+<p>
+    Late:
+    {{ statistics.late }}
+</p>
+
+<p>
+    Absent:
+    {{ statistics.absent }}
+</p>
+
+
+<hr>
+
+
+<h3>
+    Today's Attendance
+</h3>
+
+
+<table border="1">
+
+<tr>
+    <th>Intern</th>
+    <th>Batch</th>
+    <th>Session</th>
+    <th>Status</th>
+</tr>
+
+
+{% for record in attendance %}
+
+<tr>
+
+<td>
+{{ record.intern.user.full_name }}
+</td>
+
+
+<td>
+{{ record.batch.name }}
+</td>
+
+
+<td>
+{{ record.session.name }}
+</td>
+
+
+<td>
+{{ record.status }}
+</td>
+
+</tr>
+
+{% empty %}
+
+<tr>
+<td colspan="4">
+No attendance recorded today.
+</td>
+</tr>
+
+{% endfor %}
+
+</table>

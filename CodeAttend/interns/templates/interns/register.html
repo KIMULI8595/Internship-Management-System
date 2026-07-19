@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Intern Registration</title>
+</head>
+<body>
+
+    <h1>Intern Registration</h1>
+
+    <form method="post">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">
+            Register
+        </button>
+    </form>
+
+</body>
+</html>
